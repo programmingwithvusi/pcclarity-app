@@ -1,7 +1,8 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-let isCI = 'http://localhost:5000';
+const isCI = Boolean(process.env.CI);
+
 export default defineConfig({
     plugins: [react()],
     server: {

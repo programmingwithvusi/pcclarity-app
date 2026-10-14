@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import { askAi } from '../api/client';
 
 interface Props {
   isPro: boolean;
@@ -54,22 +55,7 @@ export function AiAssistant({ isPro, onUpgrade }: Props) {
     setQuestionCount((c) => c + 1);
 
     try {
-      const res = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          model: 'claude-sonnet-4-20250514',
-          max_tokens: 1000,
-          system:
-            'You are a friendly PC health assistant inside a Windows app called PCClarity. Users have little or no tech knowledge. Answer in plain, warm English — 2 to 4 sentences max. No bullet points. If you use a tech term, explain it simply in brackets.',
-          messages: [{ role: 'user', content: q }],
-        }),
-      });
-      const data = await res.json();
-      console.log('AI response:', data);
-      const text =
-        data.content?.find((b: { type: string }) => b.type === 'text')?.text ??
-        'Sorry, I had trouble with that. Please try again.';
+      const text = await askAi(q);
       setMessages((prev) => [...prev, { role: 'ai', text }]);
     } catch {
       setMessages((prev) => [

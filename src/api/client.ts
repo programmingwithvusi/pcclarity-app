@@ -56,6 +56,16 @@ export async function createCheckout(
     })
 }
 
+// ── AI Assistant ──────────────────────────────────────────────
+
+export async function askAi(question: string): Promise<string> {
+    const res = await request<{ answer: string }>('/ai/ask', {
+        method: 'POST',
+        body: JSON.stringify({ question }),
+    })
+    return res.answer
+}
+
 // ── Helpers ───────────────────────────────────────────────────
 
 export function isRateLimitError(err: unknown): err is Error & { body: RateLimitError } {
